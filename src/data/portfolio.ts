@@ -215,13 +215,13 @@ export const portfolioData: PortfolioData = {
       techStack: ["Python", "AI", "NLP", "Automation"],
       thumbnail: "/images/projects/ai-learning.svg",
     },
-    {
-      title: "Property Investment Analytics",
-      description:
-        "A data-led workflow for assessing property acquisition, refurbishment costs, projected revenue, risks and investment performance.",
-      techStack: ["Python", "SQL", "Financial Modeling", "Data Analysis"],
-      thumbnail: "/images/projects/property-analytics.svg",
-    },
+    // {
+    //   title: "Property Investment Analytics",
+    //   description:
+    //     "A data-led workflow for assessing property acquisition, refurbishment costs, projected revenue, risks and investment performance.",
+    //   techStack: ["Python", "SQL", "Financial Modeling", "Data Analysis"],
+    //   thumbnail: "/images/projects/property-analytics.svg",
+    // },
     
   ],
 };
