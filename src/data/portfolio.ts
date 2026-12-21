@@ -157,12 +157,12 @@ export const portfolioData: PortfolioData = {
   ],
   projects: [
     {
-      title: "KayakPro Ergometer App",
+      title: "KayakPro – iOS Connected Fitness App",
       description:
-        "Mobile application for KayakPro ergometer training, providing athletes with workout tracking and performance-focused training experiences.",
-      techStack: ["Mobile App", "Fitness Technology", "Training Data", "Product Delivery"],
+        "Developed an iOS fitness app that connects to KayakPro indoor rowing and kayaking machines via Bluetooth. Implemented real-time workout tracking, custom training modes, workout history synchronization, FIT file exports, and HD coaching videos to deliver an engaging training experience.",
+      techStack: ["Swift", "iOS Development", "Core Bluetooth", "Bluetooth LE", "Real-Time Data Processing", "FIT File Export", "API Integration"],
       link: "https://play.google.com/store/apps/details?id=com.kayakpro.erg&hl=en_US",
-      thumbnail: "/images/projects/kayak1.webp",
+      thumbnail: "/images/projects/kayak-ios.jpg",
       images: [
         "/images/projects/kayak1.webp",
         "/images/projects/kayak2.webp",
@@ -170,12 +170,12 @@ export const portfolioData: PortfolioData = {
       ],
     },
     {
-      title: "KayakPro MultiStroke",
+      title: "KayakPro – Android Connected Fitness App",
       description:
-        "A KayakPro product experience for multi-stroke training, supporting connected fitness workflows and athlete performance measurement.",
-      techStack: ["Fitness Technology", "Web", "Training Software", "Performance Data"],
+        "Built the Android version of KayakPro, enabling athletes to connect their indoor kayaking machines and monitor workout performance in real time. Developed Bluetooth connectivity, live performance metrics, customizable training modes, automatic workout history, FIT file exports, and integrated coaching videos.",
+      techStack: ["Kotlin", "Java", "Android Development", "Bluetooth LE", "Real-Time Data Processing", "FIT File Export", "Android SDK"],
       link: "https://www.kayakpro.com/multistroke/kayakpro-app/",
-      thumbnail: "/images/projects/kayak4.webp",
+      thumbnail: "/images/projects/kayak-android.jpg",
       images: [
         "/images/projects/kayak4.webp",
         "/images/projects/kayak5.webp",
@@ -185,10 +185,10 @@ export const portfolioData: PortfolioData = {
     {
       title: "SuperMerch",
       description:
-        "An Australian merchandise and promotional products platform designed to help customers discover, compare and purchase branded products.",
+        "Designed and developed an e-commerce platform for custom-branded merchandise, corporate gifts, and promotional apparel. Implemented product discovery, bulk pricing, custom branding workflows, and optimized catalog performance to simplify ordering for Australian businesses.",
       techStack: ["E-Commerce", "Web Platform", "Product Catalog", "Digital Commerce"],
       link: "https://www.supermerch.com.au/",
-      thumbnail: "/images/projects/super_market_au1.png",
+      thumbnail: "/images/projects/supermerch.jpg",
       images: [
         "/images/projects/super_market_au1.png",
         "/images/projects/super_market_au2.png",
