@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import {
   TbMail,
   TbMapPin,
+  TbPhone,
   TbSend,
   TbCircleCheck,
   TbAlertCircle,
@@ -28,34 +29,23 @@ export const ContactSection = React.memo(function ContactSection() {
       setFormState("loading");
 
       try {
-        const response = await fetch("https://api.web3forms.com/submit", {
+        const response = await fetch("/api/contact", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            access_key:
-              process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "ACCESS_KEY_HERE",
-            name: formData.name,
-            email: formData.email,
-            message: formData.message,
-            subject: `New Contact Form Submission from ${formData.name}`,
-          }),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
         });
 
         const data = await response.json();
-
-        if (data.success) {
+        if (response.ok && data.success !== false) {
           setFormState("success");
           setFormData({ name: "", email: "", message: "" });
-          setTimeout(() => setFormState("idle"), 5000);
         } else {
           setFormState("error");
-          setTimeout(() => setFormState("idle"), 5000);
         }
-      } catch (error) {
+        window.setTimeout(() => setFormState("idle"), 5000);
+      } catch {
         setFormState("error");
-        setTimeout(() => setFormState("idle"), 5000);
+        window.setTimeout(() => setFormState("idle"), 5000);
       }
     },
     [formData]
@@ -66,27 +56,28 @@ export const ContactSection = React.memo(function ContactSection() {
       <div className="container mx-auto px-4 xl:px-24">
         <SectionHeading
           title="Get In Touch"
-          subtitle="Let's work together"
+          subtitle="AI · Computer Vision · Automation · Data Platforms"
           center={false}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-[2fr_3fr] gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-[2fr_3fr] gap-12 items-center">
           {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="space-y-13"
+            className="space-y-13 md:self-center"
           >
             <div className="space-y-4">
               <h3 className="text-2xl font-bold text-slate-100">
-                Let&apos;s talk about your next project
+                Let&apos;s solve complex technology challenges
               </h3>
               <p className="text-slate-400">
-                Feel free to reach out for collaborations, freelance projects,
-                or full-time opportunities. I&apos;d be happy to hear from you.
-                Fill out the form or contact me directly via email to connect.
+                Open to senior engineering roles and strategic collaborations
+                in AI, computer vision, automation and data platforms. Let&apos;s
+                discuss ambitious technology challenges and critical product
+                modernisation.
               </p>
             </div>
 
@@ -101,7 +92,7 @@ export const ContactSection = React.memo(function ContactSection() {
                   <TbMail size={24} />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500">Email me at</p>
+                  {/* <p className="text-sm text-slate-500">Email me at</p> */}
                   <p className="font-medium">
                     {portfolioData.social
                       .find((s) => s.platform === "Email")
@@ -115,10 +106,20 @@ export const ContactSection = React.memo(function ContactSection() {
                   <TbMapPin size={24} />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500">Based in</p>
-                  <p className="font-medium">Delhi, India</p>
+                  {/* <p className="text-sm text-slate-500">Based in</p> */}
+                  <p className="font-medium">Sydney, NSW, Australia</p>
                 </div>
               </div>
+
+              <a
+                href="tel:+61434821679"
+                className="flex items-center gap-4 text-slate-300 hover:text-primary transition-colors p-4 bg-slate-800/30 rounded-xl border border-slate-800"
+              >
+                <div className="bg-primary/10 p-3 rounded-full text-primary">
+                  <TbPhone size={24} />
+                </div>
+                <p className="font-medium">+61 434821679</p>
+              </a>
             </div>
           </motion.div>
 
@@ -128,10 +129,10 @@ export const ContactSection = React.memo(function ContactSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="bg-slate-800/30 p-4 rounded-2xl border border-slate-800"
+            className="bg-slate-800/30 p-4 rounded-2xl border border-slate-800 md:min-h-[360px]"
           >
             <form className="space-y-4" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label
                     htmlFor="name"
@@ -187,8 +188,8 @@ export const ContactSection = React.memo(function ContactSection() {
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
                   }
-                  rows={4}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-primary transition-colors resize-none"
+                  rows={7}
+                  className="w-full h-44 md:h-52 bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-primary transition-colors resize-none"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -198,7 +199,7 @@ export const ContactSection = React.memo(function ContactSection() {
                 <div className="flex items-center gap-2 text-green-400 bg-green-400/10 border border-green-400/20 rounded-lg px-4 py-3">
                   <TbCircleCheck size={20} />
                   <span>
-                    Message sent successfully! I'll get back to you soon.
+                    Message sent successfully! I&apos;ll get back to you soon.
                   </span>
                 </div>
               )}

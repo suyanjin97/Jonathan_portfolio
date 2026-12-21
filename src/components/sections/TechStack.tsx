@@ -48,13 +48,13 @@ export const TechStack = React.memo(function TechStack() {
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <SkillCategory title="Mobile" skills={portfolioData.skills.mobile} />
+        <SkillCategory title="AI & Machine Learning" skills={portfolioData.skills.ai} />
         <SkillCategory
-          title="Libraries"
-          skills={portfolioData.skills.libraries}
+          title="APIs & Automation"
+          skills={portfolioData.skills.apis}
         />
-        <SkillCategory title="Web" skills={portfolioData.skills.web} />
-        <SkillCategory title="Tools" skills={portfolioData.skills.tools} />
+        <SkillCategory title="Data & Backend" skills={portfolioData.skills.data} />
+        <SkillCategory title="Tools & Delivery" skills={portfolioData.skills.tools} />
       </div>
     </div>
   );

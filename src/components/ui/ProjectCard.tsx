@@ -1,10 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 import { Project } from "@/data/portfolio";
 import { motion } from "framer-motion";
-import { TbBrandGithub, TbExternalLink } from "react-icons/tb";
+import {
+  TbBrandGithub,
+  TbChevronLeft,
+  TbChevronRight,
+  TbExternalLink,
+} from "react-icons/tb";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -15,6 +20,21 @@ export const ProjectCard = React.memo(function ProjectCard({
   project: Project;
   index: number;
 }) {
+  const images = project.images?.length ? project.images : [project.thumbnail];
+  const [activeImage, setActiveImage] = useState(0);
+
+  const showPrevious = () => {
+    setActiveImage((current) =>
+      current === 0 ? images.length - 1 : current - 1
+    );
+  };
+
+  const showNext = () => {
+    setActiveImage((current) =>
+      current === images.length - 1 ? 0 : current + 1
+    );
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -24,15 +44,59 @@ export const ProjectCard = React.memo(function ProjectCard({
       className="group relative bg-slate-800/30 rounded-2xl overflow-hidden border border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-2 flex flex-col"
     >
       {/* Image Container */}
-      <div className="relative aspect-video w-full overflow-hidden flex-shrink-0">
-        <Image
-          src={project.thumbnail}
-          alt={project.title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover"
-          loading="lazy"
-        />
+      <div className="relative aspect-video w-full overflow-hidden flex-shrink-0 bg-slate-900">
+        <motion.div
+          key={images[activeImage]}
+          initial={{ opacity: 0.45 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.25 }}
+          className="absolute inset-0"
+        >
+          <Image
+            src={images[activeImage]}
+            alt={`${project.title} - image ${activeImage + 1}`}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover"
+            loading="lazy"
+          />
+        </motion.div>
+
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={showPrevious}
+              aria-label={`Previous image for ${project.title}`}
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-950/75 text-white border border-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+            >
+              <TbChevronLeft size={22} />
+            </button>
+            <button
+              type="button"
+              onClick={showNext}
+              aria-label={`Next image for ${project.title}`}
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-950/75 text-white border border-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+            >
+              <TbChevronRight size={22} />
+            </button>
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 rounded-full bg-slate-950/70 px-3 py-2">
+              {images.map((image, imageIndex) => (
+                <button
+                  type="button"
+                  key={image}
+                  onClick={() => setActiveImage(imageIndex)}
+                  aria-label={`Show image ${imageIndex + 1} for ${project.title}`}
+                  className={`h-2 rounded-full transition-all ${
+                    imageIndex === activeImage
+                      ? "w-6 bg-primary"
+                      : "w-2 bg-slate-400/70 hover:bg-white"
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       {/* Content */}

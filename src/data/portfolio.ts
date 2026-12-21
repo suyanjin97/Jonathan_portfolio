@@ -24,6 +24,7 @@ export interface Project {
   link?: string;
   github?: string;
   thumbnail: string;
+  images?: string[];
 }
 
 export interface PortfolioData {
@@ -34,9 +35,9 @@ export interface PortfolioData {
   blogUrl?: string;
   social: SocialLink[];
   skills: {
-    mobile: string[];
-    libraries: string[];
-    web: string[];
+    ai: string[];
+    apis: string[];
+    data: string[];
     tools: string[];
   };
   experience: Experience[];
@@ -44,157 +45,183 @@ export interface PortfolioData {
 }
 
 export const portfolioData: PortfolioData = {
-  name: "Vipul Jha",
-  role: "Android & Flutter Developer",
+  name: "Jonathan Duggan",
+  role: "Senior Software Engineer",
   about:
-    "I’m an Android Developer with 4+ years of experience creating high-quality mobile applications. My expertise spans Java, Kotlin, Jetpack Compose, and modern Android architecture, with additional experience in Flutter for cross-platform development. I’ve also worked extensively with AOSP and Chromium, giving me a strong foundation across both software and system-level development.",
+    "Experienced Senior Software Engineer specializing in Python, AI, APIs, computer vision and automation. I turn business and product requirements into reliable technical solutions across LLM workflows, contract analysis, object detection, database processing and AI-supported learning.",
   profileImage: "/images/profile.webp",
-  blogUrl: "https://medium.com/@lordarcadius",
   social: [
     {
       platform: "GitHub",
-      url: "https://github.com/lordarcadius",
+      url: "https://github.com/king3799",
       icon: "Github",
     },
     {
       platform: "LinkedIn",
-      url: "https://linkedin.com/in/lordarcadius",
+      url: "https://linkedin.com/in/jonathan-duggan-7b53ba336",
       icon: "Linkedin",
     },
     {
-      platform: "X",
-      url: "https://x.com/lordarcadius",
-      icon: "Twitter", // Lucide might not have X yet, using Twitter as fallback or X if available in next step
-    },
-    {
-      platform: "Instagram",
-      url: "https://instagram.com/lordarcadius",
-      icon: "Instagram",
-    },
-    {
-      platform: "Medium",
-      url: "https://medium.com/@lordarcadius",
-      icon: "BookText", // Using BookText as a generic icon for Medium if branded one is missing
-    },
-    {
       platform: "Email",
-      url: "mailto:hey@vipuljha.com",
+      url: "mailto:cityboyinc@gmail.com",
       icon: "Mail",
     },
   ],
   skills: {
-    mobile: [
-      "Kotlin",
-      "Java",
-      "Jetpack Compose",
-      "Flutter",
-      "Dart",
-      "Android SDK",
-      "AOSP",
+    ai: [
+      "Python",
+      "Large Language Models",
+      "Machine Learning",
+      "Computer Vision",
+      "YOLO",
+      "Model Evaluation",
+      "Dataset Preparation",
     ],
-    libraries: [
-      "Hilt",
-      "Retrofit",
-      "Room",
-      "Coroutines",
-      "Flow",
-      "Bloc",
-      "GetIt",
-    ],
-    web: [
+    apis: [
+      "OpenAI API",
       "REST APIs",
-      "AWS Lambda",
-      "Firebase",
-      "Supabase",
-      "MySQL",
-      "SQLite",
-      "Cloudflare",
-      "AWS S3",
-      "JavaScript",
-      "HTML",
-      "CSS",
+      "API Integration",
+      "Workflow Automation",
+      "LLM Workflows",
+      "Backend Development",
     ],
-    tools: ["Git", "Android Studio", "Postman", "VS Code", "IntelliJ IDEA"],
+    data: [
+      "SQL",
+      "Database Management",
+      "Data Modeling",
+      "Data Transformation",
+      "Data Analysis",
+      "Structured & Unstructured Data",
+      "TypeScript",
+    ],
+    tools: [
+      "Git",
+      "Technical Documentation",
+      "Product Testing",
+      "Beta Testing",
+      "Cross-Functional Collaboration",
+      "Security Awareness",
+    ],
   },
   experience: [
     {
-      company: "Primebook India",
-      role: "Senior Software Engineer (SDE-2)",
-      period: "May, 2023 - Present",
+      company: "PaySauce",
+      role: "Senior Software Engineer",
+      period: "01/2021 - 02/2025",
       description: [
-        "Built PrimeSecure MDM for PrimeOS 3.0, leveraging DevicePolicyManager.",
-        "Enhanced Prime Browser with feaures like background playback, MDM, etc.",
-        "Created SOPs and Scripts for syncing, managing and building Chromium.",
-        "Migrated App Store storage to Cloudflare R2, saving over $2000/month.",
-        "Developed internal APIs, tools, & the early Cloud PC backend with Cashfree PG.",
+        "Partnered with product and engineering teams to convert business needs into technical requirements and practical data and automation solutions.",
+        "Built Python and database capabilities to investigate, process, manipulate and analyze product, customer, market and internal data.",
+        "Led Tome Block, using the OpenAI API to analyze contracts and automate data-led processes.",
+        "Designed and assessed YOLO computer vision models, including data curation, model evaluation and performance analysis.",
+        "Built analytics and assessment tools for data integrity, KPI tracking and process improvement.",
+        "Managed technical direction, product insight and testing while facilitating cross-functional delivery.",
       ],
     },
     {
-      company: "Primebook India",
-      role: "Android Engineer",
-      period: "Sep, 2021 - May, 2023",
+      company: "AWLabs",
+      role: "AI Engineer",
+      period: "06/2017 - 12/2020",
       description: [
-        "Built the PikaPika MDM dashboard in Flutter Web.",
-        "Developed PrimeOS apps including Game Center and App Store.",
-        "Initiated the PrimeOS Browser project and maintained it.",
-        "Worked on APIs supporting PrimeOS MDM and system services.",
+        "Designed and implemented an AI-supported Python learning tool that structures information and generates educational content.",
+        "Built analytical processes for structured and unstructured market data.",
+        "Analyzed market, trend, risk and project data and produced clear, actionable conclusions.",
+        "Created standardized analytical and educational content for digital asset markets, analysis and risk.",
+        "Supported an online community of more than 700 traders and improved tools using community feedback.",
+        "Facilitated monthly real-time market analysis and ongoing technical and educational exchanges.",
+      ],
+    },
+    {
+      company: "Sault Digital",
+      role: "Data Analyst",
+      period: "12/2012 - 05/2017",
+      description: [
+        "Developed systems to assess property purchase, refurbishment and resale opportunities.",
+        "Produced financial models and budgets covering potential profit, costs and performance.",
+        "Collected and analyzed project costs, schedules, subcontractor information and performance variance.",
+        "Led teams spanning subcontractors, suppliers, agents, surveyors and local authority bodies.",
+        "Managed multiple projects through planning, analysis, decision-making and risk management.",
+      ],
+    },
+    {
+      company: "Sentia",
+      role: "Software Engineer",
+      period: "11/2009 - 08/2012",
+      description: [
+        "Managed and delivered multi-million-dollar building projects across Sydney and Melbourne.",
+        "Used planning, labour, materials and performance data to identify issues and recommend remedial actions.",
+        "Implemented project monitoring and reporting processes for expenditure, invoicing and delivery.",
+        "Facilitated communication and problem-solving across owners, contractors, suppliers and management.",
+        "Directed teams of up to 30 people and improved planning and workflow procedures.",
       ],
     },
   ],
   projects: [
     {
-      title: "Covid-19 Status",
+      title: "KayakPro Ergometer App",
       description:
-        "COVID-19 Status is a free and open-source Android app that provides real-time COVID-19 statistics across India and worldwide, featuring a clean, fast, and responsive user interface.",
-      techStack: ["Java", "XML", "Firebase", "Rest APIs"],
-      link: "https://project.vipuljha.com/covid",
-      github: "https://github.com/Coders-Of-XDA-OT/covid19-status-android",
-      thumbnail: "/images/projects/covid.webp",
+        "Mobile application for KayakPro ergometer training, providing athletes with workout tracking and performance-focused training experiences.",
+      techStack: ["Mobile App", "Fitness Technology", "Training Data", "Product Delivery"],
+      link: "https://play.google.com/store/apps/details?id=com.kayakpro.erg&hl=en_US",
+      thumbnail: "/images/projects/kayak1.webp",
+      images: [
+        "/images/projects/kayak1.webp",
+        "/images/projects/kayak2.webp",
+        "/images/projects/kayak3.webp",
+      ],
     },
     {
-      title: "ElectraBlue Kernel",
+      title: "KayakPro MultiStroke",
       description:
-        "ElectraBlue is a flash-and-forget custom kernel for supported Android devices, built to deliver a stable, smooth, and battery-efficient experience with thoughtful customization options using apps like Kernel Adiutor.",
-      techStack: ["Linux", "C", "Makefile", "Bash"],
-      link: "https://xdaforums.com/t/kernel-mido-oreo-pie-electrablue-kernel-21-0-july-06-redmi-note-4.3655651",
-      github: "https://github.com/lordarcadius/electrablue_mido",
-      thumbnail: "/images/projects/eb.webp",
+        "A KayakPro product experience for multi-stroke training, supporting connected fitness workflows and athlete performance measurement.",
+      techStack: ["Fitness Technology", "Web", "Training Software", "Performance Data"],
+      link: "https://www.kayakpro.com/multistroke/kayakpro-app/",
+      thumbnail: "/images/projects/kayak4.webp",
+      images: [
+        "/images/projects/kayak4.webp",
+        "/images/projects/kayak5.webp",
+        "/images/projects/kayak6.webp",
+      ],
     },
     {
-      title: "Portfolio Website",
+      title: "SuperMerch",
       description:
-        "A previous version of my personal portfolio website showcasing my projects, work experience, and resume before launching the further iterations built in more modern tech stack.",
-      techStack: ["HTML", "CSS", "Bootstrap", "JQuery"],
-      link: "https://project.vipuljha.com/website",
-      github: "https://github.com/lordarcadius/website",
-      thumbnail: "/images/projects/portfolio.webp",
+        "An Australian merchandise and promotional products platform designed to help customers discover, compare and purchase branded products.",
+      techStack: ["E-Commerce", "Web Platform", "Product Catalog", "Digital Commerce"],
+      link: "https://www.supermerch.com.au/",
+      thumbnail: "/images/projects/super_market_au1.png",
+      images: [
+        "/images/projects/super_market_au1.png",
+        "/images/projects/super_market_au2.png",
+      ],
     },
     {
-      title: "ABS Tweaks",
+      title: "Tome Block",
       description:
-        "ABS Tweaks (Arkaynine Boost Script) is a collection of shell-based performance optimizations for Android devices, designed to improve speed and battery life. It has been downloaded over 200,000 times.",
-      techStack: ["Shell", "BusyBox", "Terminal Emulator", "SuperSU"],
-      link: "https://xdaforums.com/t/tweak-mod-arm-x86-project-dark-booster-abs-tweaks-v5-0-2-3-6-0-23-01-2016.3120404",
-      github: "https://github.com/lordarcadius/ABS-Tweaks",
-      thumbnail: "/images/projects/abs.webp",
+        "An OpenAI-powered contract workflow that analyzes agreements, derives actionable insights and automates data-led document processes.",
+      techStack: ["Python", "OpenAI API", "LLMs", "Workflow Automation"],
+      thumbnail: "/images/projects/tome-block.svg",
     },
     {
-      title: "Lenovo SNAPit Camera",
+      title: "YOLO Computer Vision",
       description:
-        "Lenovo SNAPit Camera was one of the most feature-rich OEM camera apps of its time, offering a wide range of unique capabilities. I successfully ported it to run on nearly all supported Android devices back then.",
-      techStack: ["Java", "XML", "Libs", "Smali", "Apktool"],
-      link: "https://xdaforums.com/t/app-port-6-0-lenovo-snapit-camera-5-8-53-for-all-devices.3608065/",
-      github: "",
-      thumbnail: "/images/projects/snapit.webp",
+        "A computer vision pipeline for object detection, covering dataset curation, YOLO model assessment and performance analysis.",
+      techStack: ["Python", "YOLO", "Computer Vision", "Data Evaluation"],
+      thumbnail: "/images/projects/yolo-vision.svg",
     },
     {
-      title: "CyanogenOS Apps",
+      title: "AI Learning Tool",
       description:
-        "CyanogenOS 12.1 included exclusive apps such as the updated theme engine and a Truecaller-integrated dialer. I successfully ported these features to work on CyanogenMod 13 and CyanogenMod13-based ROMs.",
-      techStack: ["Java", "Libs", "Updater Script", "Apktool"],
-      link: "https://xdaforums.com/t/c-apps-v2-unofficial-6-0-x-cyanogen-os-capps-v2-for-cm13-and-cm13-based-roms.3254865/",
-      github: "",
-      thumbnail: "/images/projects/capps.webp",
+        "An AI-supported Python learning system that analyzes information, structures educational content and responds to learner queries.",
+      techStack: ["Python", "AI", "NLP", "Automation"],
+      thumbnail: "/images/projects/ai-learning.svg",
     },
+    {
+      title: "Property Investment Analytics",
+      description:
+        "A data-led workflow for assessing property acquisition, refurbishment costs, projected revenue, risks and investment performance.",
+      techStack: ["Python", "SQL", "Financial Modeling", "Data Analysis"],
+      thumbnail: "/images/projects/property-analytics.svg",
+    },
+    
   ],
 };
