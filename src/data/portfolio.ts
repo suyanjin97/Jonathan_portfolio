@@ -161,7 +161,7 @@ export const portfolioData: PortfolioData = {
       description:
         "Developed an iOS fitness app that connects to KayakPro indoor rowing and kayaking machines via Bluetooth. Implemented real-time workout tracking, custom training modes, workout history synchronization, FIT file exports, and HD coaching videos to deliver an engaging training experience.",
       techStack: ["Swift", "iOS Development", "Core Bluetooth", "Bluetooth LE", "Real-Time Data Processing", "FIT File Export", "API Integration"],
-      link: "https://play.google.com/store/apps/details?id=com.kayakpro.erg&hl=en_US",
+      link: "https://apps.apple.com/us/app/kayakpro/id6777166653",
       thumbnail: "/images/projects/kayak-ios.jpg",
       images: [
         "/images/projects/kayak1.webp",
@@ -174,7 +174,7 @@ export const portfolioData: PortfolioData = {
       description:
         "Built the Android version of KayakPro, enabling athletes to connect their indoor kayaking machines and monitor workout performance in real time. Developed Bluetooth connectivity, live performance metrics, customizable training modes, automatic workout history, FIT file exports, and integrated coaching videos.",
       techStack: ["Kotlin", "Java", "Android Development", "Bluetooth LE", "Real-Time Data Processing", "FIT File Export", "Android SDK"],
-      link: "https://www.kayakpro.com/multistroke/kayakpro-app/",
+      link: "https://play.google.com/store/apps/details?id=com.kayakpro.erg",
       thumbnail: "/images/projects/kayak-android.jpg",
       images: [
         "/images/projects/kayak4.webp",
